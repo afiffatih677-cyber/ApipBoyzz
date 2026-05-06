@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GREXTAR MINSTESION AI</title>
+  <meta name="description" content="AI Chatbot Premium by ApipBoyzz" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Pastikan file CSS ada di src/style.css -->
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════ INTRO SCREEN ═══════════════════════════════ -->
+<div id="intro-screen">
+  <div class="intro-bg"></div>
+  <div class="intro-vignette"></div>
+
+  <div class="intro-video-wrapper">
+    <video id="intro-video" autoplay playsinline controls>
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+      Browser tidak mendukung video.
+    </video>
+
+    <div class="overlay-text">
+      <span>SELAMAT DATANG DI</span>
+      <span class="overlay-title">AI GREXTAR MINSTESION</span>
+    </div>
+  </div>
+
+  <button id="tap-to-start" class="tap-btn" style="display:none">
+    ▶ Tap to Start
+  </button>
+
+  <button id="skip-intro" class="skip-btn">Lewati →</button>
+</div>
+
+<!-- ═══════════════════════════════ MAIN APP ═════════════════════════════════ -->
+<div id="main-app" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <img src="https://raw.githubusercontent.com/ucokmyy/UPLOAD/main/uploads/1777732827499.jpg"
+           alt="Logo" class="logo-img" onerror="this.style.display='none'" />
+      <div class="logo-text">
+        <span class="logo-name">GREXTAR</span>
+        <span class="logo-sub">MINSTESION AI</span>
+      </div>
+      <button id="sidebar-close" class="sidebar-close">✕</button>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="section-label">MODE AI</p>
+      <div class="role-list">
+        <button class="role-btn active" data-role="grextar">
+          <span class="role-icon">🤖</span>
+          <span>Grextar AI</span>
+        </button>
+        <button class="role-btn" data-role="tsundere">
+          <span class="role-icon">💖</span>
+          <span>Tsundere Mode</span>
+        </button>
+        <button class="role-btn" data-role="rudi">
+          <span class="role-icon">💀</span>
+          <span>Rudi Mode</span>
+        </button>
+        <button class="role-btn" data-role="coding">
+          <span class="role-icon">💻</span>
+          <span>Coding Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="section-label">MODEL AI</p>
+      <div class="model-list">
+        <!-- pastikan 'data-model' sesuai dengan modelMap di backend (api/chat.js) -->
+        <button class="model-btn" data-model="chatgpt">
+          <span class="model-dot gpt"></span>ChatGPT AI
+        </button>
+        <button class="model-btn" data-model="gemini">
+          <span class="model-dot gemini"></span>Gemini AI
+        </button>
+        <button class="model-btn" data-model="deepseek">
+          <span class="model-dot deepseek"></span>DeepSeek AI
+        </button>
+        <button class="model-btn" data-model="kimi">
+          <span class="model-dot kimi"></span>Kimi AI
+        </button>
+        <button class="model-btn" data-model="grok">
+          <span class="model-dot grok"></span>Grok AI
+        </button>
+        <button class="model-btn active" data-model="hunyuan">
+          <span class="model-dot hunyuan"></span>HunYuan AI ✦Free
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="section-label">KOMUNITAS</p>
+      <a href="https://chat.whatsapp.com/" target="_blank" class="community-btn wa-group">
+        <span>💬</span> WhatsApp Group
+      </a>
+      <a href="https://whatsapp.com/channel/" target="_blank" class="community-btn wa-channel">
+        <span>📢</span> WhatsApp Channel
+      </a>
+    </div>
+
+    <div class="sidebar-section snaptik-section">
+      <p class="section-label">🎬 SNAPTIK DOWNLOADER</p>
+      <input id="snaptik-input" type="text" placeholder="Paste link TikTok..." class="snaptik-input" />
+      <button id="snaptik-btn" class="snaptik-btn">⬇ Download No WM</button>
+      <div id="snaptik-result" class="snaptik-result" style="display:none"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <p>Made with ❤️ by <strong>ApipBoyzz</strong></p>
+    </div>
+  </aside>
+
+  <!-- OVERLAY for mobile sidebar -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- MAIN CHAT AREA -->
+  <main class="chat-area">
+
+    <header class="chat-header">
+      <button id="menu-btn" class="menu-btn">☰</button>
+      <div class="header-info">
+        <div id="header-avatar" class="header-avatar">🤖</div>
+        <div>
+          <p id="header-mode" class="header-mode">Grextar AI</p>
+          <p id="header-model" class="header-model">HunYuan · Online</p>
+        </div>
+      </div>
+      <button id="new-chat-btn" class="new-chat-btn" title="Chat Baru">✦ New</button>
+    </header>
+
+    <div id="chat-container" class="chat-container">
+      <div class="welcome-screen">
+        <div class="welcome-logo">
+          <img src="https://raw.githubusercontent.com/ucokmyy/UPLOAD/main/uploads/1777732827499.jpg"
+               alt="Logo" onerror="this.style.display='none'" />
+          <div class="welcome-pulse"></div>
+        </div>
+        <h1 class="welcome-title">GREXTAR MINSTESION AI</h1>
+        <p class="welcome-sub">by ApipBoyzz · Pilih mode & mulai ngobrol</p>
+        <div class="quick-prompts">
+          <button class="quick-btn" data-prompt="Halo! Siapa kamu?">👋 Perkenalan</button>
+          <button class="quick-btn" data-prompt="Buatkan saya kode Python Hello World">💻 Coding</button>
+          <button class="quick-btn" data-prompt="Ceritakan sesuatu yang menarik hari ini">✨ Cerita</button>
+          <button class="quick-btn" data-prompt="Apa tips produktivitas terbaik?">🧠 Tips</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="chat-input"
+          placeholder="Ketik pesan... (Enter kirim, Shift+Enter baris baru)"
+          rows="1"
+        ></textarea>
+        <button id="send-btn" class="send-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <p class="input-hint">GREXTAR MINSTESION AI · ApipBoyzz</p>
+    </div>
+
+  </main>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
